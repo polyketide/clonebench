@@ -183,12 +183,21 @@ def site_directed(cds: str, residue: int, to_aa: str, method: str = "partial_ove
     out: dict = {"notes": notes, "method": method, "mutant_cds": mutant}
 
     if method in ("partial_overlap", "po"):
-        margin = OVERLAP_HALF + ARM_CAP
-        if codon_index < margin or codon_index + 3 + margin > len(cds):
+        # The exact reach of the arm-growing loops, not a round margin: the reverse arm can walk down to
+        # `overlap_high - ARM_CAP` and the forward arm up to `overlap_low + ARM_CAP`, so those two
+        # indices are what has to be inside the sequence. An earlier version used the simpler
+        # `OVERLAP_HALF + ARM_CAP` either side, which refused about four more residues at each end than
+        # the geometry requires. The bound below was confirmed by sweeping every residue of five
+        # sequence lengths and checking that nothing accepted crashes and nothing refused had room.
+        lowest = codon_index + 3 + OVERLAP_HALF - ARM_CAP
+        highest = codon_index - OVERLAP_HALF + ARM_CAP
+        if lowest < 0 or highest > len(cds):
+            short = "start" if lowest < 0 else "end"
             raise DesignError(
-                f"residue {residue} is within {margin} nt of an end of the sequence given, so there is "
-                f"no room to grow a 3' arm outward. Pass more flanking sequence -- the vector around the "
-                f"gene -- or use --method aroundhorn, which does not need an overlap.")
+                f"residue {residue}: growing a 3' arm outward needs sequence from {lowest} to {highest}, "
+                f"which runs off the {short} of the {len(cds)} nt given ({len(cds) // 3} codons). Pass "
+                f"more flanking sequence -- the vector around the gene -- or use --method aroundhorn, "
+                f"which does not need an overlap.")
         d = _partial_overlap(mutant, codon_index, balance=balance)
         fwd, rev = d["forward"], d["reverse"]
         f_arm, r_arm = d["forward_arm"], d["reverse_arm"]
@@ -418,10 +427,13 @@ def _selftest() -> int:
     case("the reverse primer ends on the shared overlap", revcomp(rev).endswith(overlap))
 
     # Every residue in the safe middle of the sequence must design without error.
-    margin_codons = (OVERLAP_HALF + ARM_CAP) // 3 + 2
+    # The first and last designable residue, from the same expressions the guard uses.
+    first_ok = -(-(ARM_CAP - OVERLAP_HALF - 3) // 3) + 1          # ceil(ci_min / 3) + 1
+    last_ok = (len(cds) - ARM_CAP + OVERLAP_HALF) // 3 + 1
+    margin_codons = first_ok - 1
     designed = 0
     failed = []
-    for res in range(margin_codons + 1, len(protein) - margin_codons):
+    for res in range(first_ok, last_ok + 1):
         for to in ("A", "R", "E", "W"):
             if protein[res - 1] == to:
                 continue
@@ -443,7 +455,7 @@ def _selftest() -> int:
             case(f"a site at residue {res} refuses", False)
         except DesignError as exc:
             case(f"a site at residue {res} refuses clearly",
-                 "no room" in str(exc) or "past the end" in str(exc))
+                 "runs off the" in str(exc) or "past the end" in str(exc))
 
     # Bad input must raise, never return a plausible-looking primer.
     for args, why in (((cds, 0, "R"), "residue 0"), ((cds, 10 ** 6, "R"), "residue past the end"),

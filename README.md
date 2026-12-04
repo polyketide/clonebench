@@ -147,8 +147,13 @@ The off-target search only sees the sequence you hand it. With `--cds` alone it 
 sequence; with `--full` it searches the whole plasmid, and the output says which it did. A site that
 would be found only outside what you passed in cannot be found at all.
 
-A residue too close to either end of the sequence you supply is **refused**, with a message saying to
-pass more flanking sequence or use another method, because there is no room to grow an arm outward.
+A residue with no room for an arm is **refused** rather than designed. The arms grow outward from the
+overlap, and the reverse one can walk back `ARM_CAP` bases from the overlap's far edge, so the first and
+last **9 residues** of whatever sequence you pass have nowhere to put one. The message names the range
+the design needed, the range you gave, and the two ways out: pass more flanking sequence -- the vector
+around the gene, not just the coding sequence -- or use `--method aroundhorn`, which needs no overlap.
+The bound is the loops' own reach rather than a round number, and it is the same bound the private
+original uses; both were confirmed by sweeping every residue of five sequence lengths and comparing.
 
 ### cloning
 
@@ -300,7 +305,7 @@ vector in a primer.
 
 ```bash
 python -m clonebench --selftest      # 239 cases, no pytest needed, well under a second
-python -m pytest -q                  # 52 further tests, needs pytest
+python -m pytest -q                  # 53 further tests, needs pytest
 ```
 
 The selftests live in the modules, so they run anywhere the package runs — including from an installed
@@ -314,6 +319,7 @@ modules:
   `assembly.assemble`, which is the end-to-end claim the two modules make together,
 - that the three mutagenesis checks called structural really cannot vary, and the two called fallible
   really do fail, over a sweep of every site in a test sequence,
+- that the first and last 9 residues really are the ones refused, at three sequence lengths,
 - and that the counts and the figures quoted in this README are still true: one test reads this file,
   pulls the numbers out of it and checks them, so the paragraph you are reading cannot quietly go stale.
 

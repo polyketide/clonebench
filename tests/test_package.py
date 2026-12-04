@@ -293,6 +293,31 @@ def test_the_readme_claim_about_which_checks_can_fail_holds():
         assert len(varies[k]) == 2, f"the README says {k} does fail, but it never did"
 
 
+def test_the_readme_refusal_margin_is_the_real_one():
+    """The README says the first and last N residues are refused. Sweep and count them."""
+    import random
+    import re
+    claimed = int(re.search(r"last \*\*(\d+) residues\*\*", _readme()).group(1))
+    random.seed(5)
+    codons = [c for c in seq.CODON if seq.CODON[c] != "*"]
+    for n_res in (40, 61, 120):
+        cds = "ATG" + "".join(random.choice(codons) for _ in range(n_res - 1))
+        protein = seq.translate(cds)
+        refused = []
+        for res in range(1, len(protein) + 1):
+            to = "R" if protein[res - 1] != "R" else "A"
+            try:
+                primers.site_directed(cds, res, to)
+            except primers.DesignError:
+                refused.append(res)
+        front = [r for r in refused if r <= claimed]
+        back = [r for r in refused if r > len(protein) - claimed]
+        assert front == list(range(1, claimed + 1)), f"{n_res}: front refusals {front}"
+        assert back == list(range(len(protein) - claimed + 1, len(protein) + 1)), \
+            f"{n_res}: back refusals {back}"
+        assert len(refused) == 2 * claimed, f"{n_res}: {len(refused)} refused, not {2 * claimed}"
+
+
 def test_the_invariants_the_code_names_are_the_ones_the_readme_names():
     import random
     random.seed(5)
