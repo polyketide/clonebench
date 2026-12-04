@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+# Your own sequences, plasmid files and designs do not belong in this repository.
+*.dna
+*.fa
+*.fasta
+*.gb
+*.ab1

@@ -1,0 +1,26 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  stdlib-only:
+    # No pip install at all: the package claims to need nothing, so prove it on a bare interpreter.
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m clonebench --selftest
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
+      - run: python -m pytest -q
+      - name: the console entry point works from an install
+        run: clonebench --selftest
