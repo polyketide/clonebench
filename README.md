@@ -20,6 +20,10 @@ pip install git+https://github.com/polyketide/clonebench
 python -m clonebench --selftest
 ```
 
+![Partial-overlap mutagenesis primer design and overlap assembly stoichiometry](examples/primer_and_assembly.svg)
+
+*Generated offline by `examples/generate_figure.py` directly from `clonebench.primers`, `clonebench.assembly`, and `clonebench.cloning`.*
+
 ## Contents
 
 - [What it does](#what-it-does)

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="345" viewBox="0 0 860 345" font-family="Helvetica, Arial, sans-serif" font-size="11.5">
+<rect width="860" height="345" fill="#ffffff"/>
+<text x="22" y="26" font-size="14.5" font-weight="bold" fill="#1f2937">clonebench: Zero-Dependency Cloning Arithmetic, Mutagenesis Primers &amp; Overlap Assembly</text>
+<rect x="22" y="42" width="420" height="266" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="36" y="63" font-size="12" font-weight="bold" fill="#0f172a">A. Partial-overlap SDM (P46R, Zheng/Xia 15-bp overlap)</text>
+<text x="36" y="92" font-size="10.5" fill="#475569">Forward primer (5&apos; → 3&apos;)</text>
+<rect x="165" y="78" width="105" height="20" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+<rect x="206" y="78" width="24" height="20" fill="#ef4444" opacity="0.88"/>
+<text x="218" y="92" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ffffff">CGT</text>
+<path d="M270,88 L398,88 L390,82 M398,88 L390,94" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="404" cy="88" r="7" fill="#0f766e"/>
+<text x="404" y="91.5" text-anchor="middle" font-size="9" font-weight="bold" fill="#ffffff">C</text>
+<line x1="56" y1="114" x2="420" y2="114" stroke="#94a3b8" stroke-width="2"/>
+<line x1="56" y1="122" x2="420" y2="122" stroke="#94a3b8" stroke-width="2"/>
+<text x="218" y="110" text-anchor="middle" font-size="9.5" fill="#1d4ed8">15 bp shared overlap</text>
+<circle cx="64" cy="148" r="7" fill="#0f766e"/>
+<text x="64" y="151.5" text-anchor="middle" font-size="9" font-weight="bold" fill="#ffffff">G</text>
+<path d="M165,148 L70,148 L78,142 M70,148 L78,154" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="165" y="138" width="105" height="20" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+<rect x="206" y="138" width="24" height="20" fill="#ef4444" opacity="0.88"/>
+<text x="218" y="152" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ffffff">GCA</text>
+<text x="280" y="152" font-size="10.5" fill="#475569">(3&apos; ← 5&apos; reverse)</text>
+<text x="36" y="184" font-size="10.5" fill="#475569">Forward full / 3'-arm Tm:</text>
+<text x="192" y="184" font-size="10.5" font-weight="bold" fill="#0f172a" font-family="Menlo, Consolas, monospace">72.1 C / 58.7 C (35 nt)</text>
+<text x="36" y="203" font-size="10.5" fill="#475569">Reverse full / 3'-arm Tm:</text>
+<text x="192" y="203" font-size="10.5" font-weight="bold" fill="#0f172a" font-family="Menlo, Consolas, monospace">69.1 C / 50.8 C (34 nt)</text>
+<text x="36" y="222" font-size="10.5" fill="#475569">15-bp overlap Tm:</text>
+<text x="192" y="222" font-size="10.5" font-weight="bold" fill="#0f172a" font-family="Menlo, Consolas, monospace">52.8 C  (DpnI -> anneal circularisation)</text>
+<text x="36" y="254" font-size="10.5" font-weight="bold" fill="#334155">Design checks:</text>
+<rect x="36.0" y="264" width="84.4" height="22" rx="4" fill="#dcfce7" stroke="#86efac"/>
+<text x="78.2" y="279" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">only_target</text>
+<rect x="126.4" y="264" width="84.4" height="22" rx="4" fill="#dcfce7" stroke="#86efac"/>
+<text x="168.6" y="279" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">single_site</text>
+<rect x="216.8" y="264" width="84.4" height="22" rx="4" fill="#dcfce7" stroke="#86efac"/>
+<text x="259.0" y="279" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">3'_GC_clamp</text>
+<rect x="307.2" y="264" width="84.4" height="22" rx="4" fill="#dcfce7" stroke="#86efac"/>
+<text x="349.4" y="279" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">no_3'_dimer</text>
+<rect x="397.6" y="264" width="84.4" height="22" rx="4" fill="#dcfce7" stroke="#86efac"/>
+<text x="439.8" y="279" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">Tm_balanced</text>
+<rect x="458" y="42" width="380" height="266" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="472" y="63" font-size="12" font-weight="bold" fill="#0f172a">B. 3-fragment assembly (3660 bp) &amp; 150 ng tube mix</text>
+<circle cx="548" cy="148" r="52" fill="none" stroke="#64748b" stroke-width="9"/>
+<path d="M 548 96 A 52 52 0 0 1 600 148" fill="none" stroke="#0f766e" stroke-width="9"/>
+<path d="M 600 148 A 52 52 0 0 1 566 196.8" fill="none" stroke="#2563eb" stroke-width="9"/>
+<circle cx="548" cy="96" r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="600" cy="148" r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="566" cy="197" r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>
+<text x="548" y="144" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">3660 bp</text>
+<text x="548" y="159" text-anchor="middle" font-size="9.5" fill="#475569">circular · 20 bp joins</text>
+<rect x="624" y="96" width="10" height="10" rx="2" fill="#64748b"/><text x="640" y="105" font-size="10.5" fill="#334155">Vector (2,400 bp, 1x)</text>
+<rect x="624" y="118" width="10" height="10" rx="2" fill="#0f766e"/><text x="640" y="127" font-size="10.5" fill="#334155">Insert A (720 bp, 2x)</text>
+<rect x="624" y="140" width="10" height="10" rx="2" fill="#2563eb"/><text x="640" y="149" font-size="10.5" fill="#334155">Insert B (540 bp, 2x)</text>
+<circle cx="629" cy="167" r="4.5" fill="#f59e0b"/><text x="640" y="171" font-size="10.5" fill="#334155">3 verified 20-bp junctions</text>
+<line x1="474" y1="214" x2="822" y2="214" stroke="#cbd5e1"/>
+<text x="476" y="208" font-size="10" font-weight="bold" fill="#475569">Component</text>
+<text x="615" y="208" font-size="10" font-weight="bold" fill="#475569">Length</text>
+<text x="705" y="208" font-size="10" font-weight="bold" fill="#475569">Moles</text>
+<text x="782" y="208" font-size="10" font-weight="bold" fill="#475569">Mass</text>
+<text x="476" y="231" font-size="10.5" fill="#1e293b">Linear vector</text>
+<text x="615" y="231" font-size="10.5" fill="#334155" font-family="Menlo, Consolas, monospace">2400 bp</text>
+<text x="705" y="231" font-size="10.5" fill="#334155" font-family="Menlo, Consolas, monospace">46.9 fmol</text>
+<text x="782" y="231" font-size="10.5" fill="#0f766e" font-family="Menlo, Consolas, monospace">73.2 ng</text>
+<text x="476" y="250" font-size="10.5" fill="#1e293b">Insert A (2:1)</text>
+<text x="615" y="250" font-size="10.5" fill="#334155" font-family="Menlo, Consolas, monospace">720 bp</text>
+<text x="705" y="250" font-size="10.5" fill="#334155" font-family="Menlo, Consolas, monospace">93.8 fmol</text>
+<text x="782" y="250" font-size="10.5" fill="#0f766e" font-family="Menlo, Consolas, monospace">43.9 ng</text>
+<text x="476" y="269" font-size="10.5" fill="#1e293b">Insert B (2:1)</text>
+<text x="615" y="269" font-size="10.5" fill="#334155" font-family="Menlo, Consolas, monospace">540 bp</text>
+<text x="705" y="269" font-size="10.5" fill="#334155" font-family="Menlo, Consolas, monospace">93.8 fmol</text>
+<text x="782" y="269" font-size="10.5" fill="#0f766e" font-family="Menlo, Consolas, monospace">32.9 ng</text>
+<line x1="474" y1="276" x2="822" y2="276" stroke="#cbd5e1"/>
+<text x="476" y="288" font-size="10.5" fill="#1e293b" font-weight="bold">Total DNA</text>
+<text x="615" y="288" font-size="10.5" fill="#334155" font-family="Menlo, Consolas, monospace" font-weight="bold">3660 bp</text>
+<text x="705" y="288" font-size="10.5" fill="#334155" font-family="Menlo, Consolas, monospace" font-weight="bold">1 : 2 : 2</text>
+<text x="782" y="288" font-size="10.5" fill="#0f766e" font-family="Menlo, Consolas, monospace" font-weight="bold">150.0 ng</text>
+<text x="22" y="331" font-size="10.5" fill="#6b7280">Generated offline by examples/generate_figure.py using clonebench.primers, clonebench.assembly &amp; clonebench.cloning (stdlib only)</text>
+</svg>
