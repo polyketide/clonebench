@@ -1,6 +1,6 @@
 # clonebench
 
-[![ci](https://github.com/polyketide/clonebench/actions/workflows/ci.yml/badge.svg)](https://github.com/polyketide/clonebench/actions/workflows/ci.yml)
+[![ci](https://github.com/polyketide/clonebench/actions/workflows/ci.yml/badge.svg)](https://github.com/polyketide/clonebench/actions/workflows/ci.yml) [![webapp](https://img.shields.io/badge/Web_App-Live_(Zero--Install_·_EN%2F日本語)-2563eb)](https://polyketide.github.io/clonebench/)
 
 The arithmetic you do on the back of a glove box before a cloning experiment, written down so it is the
 same every time: melting temperatures, annealing temperatures, extension times, nanograms to picomoles,
@@ -38,6 +38,18 @@ python3 -m clonebench assembly --vector @examples/demo/linear_vector.fasta --ins
 ```
 
 ![clonebench CLI terminal run screenshot](examples/demo/terminal_demo.png)
+
+
+### Interactive HTML: Choose Mode A (Browser) or Mode B (CLI `--html`)
+
+- **Mode A (Zero-Install Browser App)**: **[▶ Open Live Web App (`https://polyketide.github.io/clonebench/`)](https://polyketide.github.io/clonebench/)** — runs the unmodified Python stdlib package locally in your browser via WebAssembly (`EN / 日本語` toggle, `0` bytes uploaded to any server, one-click offline `.html` export).
+- **Mode B (Offline Single-File HTML from CLI)**: generate a zero-CDN standalone interactive file ([`examples/demo/sdm_D36A_report.html`](examples/demo/sdm_D36A_report.html)) for local review or automated pipelines:
+
+```bash
+python3 -m clonebench primers sdm --cds @examples/demo/target_cds.fasta --res 36 --to A --html examples/demo/sdm_D36A_report.html
+```
+
+![clonebench interactive browser web app preview](examples/demo/webapp_preview.png)
 
 ## Contents
 

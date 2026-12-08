@@ -575,6 +575,88 @@ def _selftest() -> int:
     return 0 if ok == n else 1
 
 
+
+def _html_esc(s: object) -> str:
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def render_design_html(d: dict) -> str:
+    """Render a standalone zero-CDN offline HTML bench card (Mode B, EN / 日本語 switchable) for a primer design."""
+    txt = _html_esc(format_design(d))
+    fwd = _html_esc(d.get("forward", d.get("fwd", "")))
+    rev = _html_esc(d.get("reverse", d.get("rev", "")))
+    chk = d.get("checks", {})
+    passed = chk.get("passed", True) if chk else True
+    badge_cls = "ok" if passed else "warn"
+    rows_html = ""
+    if chk:
+        for k in ("within_length_cap", "arms_match_wild_type", "single_site", "both_end_gc",
+                  "no_three_prime_self_dimer", "tm_balanced", "only_target_change"):
+            if k in chk:
+                v = bool(chk[k])
+                rows_html += (
+                    f"<tr><td>{_html_esc(k)}</td>"
+                    f"<td style='color:{'#166534' if v else '#b45309'};font-weight:700'>{'PASS' if v else 'FLAG'}</td></tr>"
+                )
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>clonebench — Primer Design Report</title>
+<style>
+  *{{box-sizing:border-box;margin:0;padding:0}}
+  body{{background:#f8fafc;color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;padding:24px}}
+  .wrap{{max-width:980px;margin:0 auto}}
+  .hdr{{background:#0f172a;color:#f8fafc;padding:16px 22px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}}
+  .hdr h1{{font-size:17px;font-weight:700}}
+  .btn{{border:1px solid #475569;background:#1e293b;color:#e2e8f0;padding:6px 12px;border-radius:7px;font-size:12px;cursor:pointer;text-decoration:none;font-weight:600}}
+  .btn.act{{background:#2563eb;border-color:#3b82f6;color:#fff}}
+  .panel{{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px;margin-bottom:14px}}
+  .ok{{background:#dcfce7;color:#166534;border:1px solid #86efac;padding:10px 14px;border-radius:8px;font-weight:700;margin-bottom:14px}}
+  .warn{{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:10px 14px;border-radius:8px;font-weight:700;margin-bottom:14px}}
+  pre{{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow-x:auto;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5}}
+  .seq{{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:#f1f5f9;padding:8px 10px;border-radius:6px;word-break:break-all;margin-top:4px}}
+  table{{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}}
+  td,th{{padding:6px 10px;border-bottom:1px solid #e2e8f0;text-align:left;font-family:"SF Mono",Menlo,Consolas,monospace}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 data-en="clonebench — Mutagenesis &amp; Homology-Arm Primer Report" data-ja="clonebench — 部位特異的変異・相同アームプライマー設計レポート">clonebench — Mutagenesis &amp; Homology-Arm Primer Report</h1>
+      <div style="font-size:12px;color:#94a3b8;margin-top:3px" data-en="100% Standalone HTML (Zero Network · SantaLucia 1998 Nearest-Neighbour Tm)" data-ja="完全スタンドアロンHTML（通信ゼロ・SantaLucia最近接塩基対モデル）">100% Standalone HTML (Zero Network · SantaLucia 1998 Nearest-Neighbour Tm)</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <a class="btn" href="https://polyketide.github.io/clonebench/" target="_blank" rel="noopener" data-en="🌐 Open Live Web App" data-ja="🌐 ブラウザ版を開く">🌐 Open Live Web App</a>
+      <button class="btn act" id="b-en" onclick="setL('en')">EN</button>
+      <button class="btn" id="b-ja" onclick="setL('ja')">日本語</button>
+    </div>
+  </div>
+  <div class="{badge_cls}" id="verdict" data-en="{'✓ All primer quality checks passed' if passed else '⚠ One or more primer quality flags triggered — inspect table below'}" data-ja="{'✓ 全プライマー品質ゲート通過' if passed else '⚠ 品質フラグあり — 下表を確認してください'}">{'✓ All primer quality checks passed' if passed else '⚠ One or more primer quality flags triggered — inspect table below'}</div>
+  <div class="panel">
+    <div style="font-weight:700;margin-bottom:8px" data-en="Orderable Oligonucleotides (5' → 3')" data-ja="発注用オリゴ配列 (5' → 3')">Orderable Oligonucleotides (5' → 3')</div>
+    <div style="font-size:12px;color:#64748b;margin-top:6px">Forward:</div><div class="seq">{fwd}</div>
+    <div style="font-size:12px;color:#64748b;margin-top:10px">Reverse:</div><div class="seq">{rev}</div>
+  </div>
+  <div class="panel">
+    <div style="font-weight:700;margin-bottom:8px" data-en="Detailed Design &amp; Gate Verification" data-ja="設計詳細およびゲート検証結果">Detailed Design &amp; Gate Verification</div>
+    <pre>{txt}</pre>
+    {'<table><thead><tr><th>Gate</th><th>Status</th></tr></thead><tbody>' + rows_html + '</tbody></table>' if rows_html else ''}
+  </div>
+</div>
+<script>
+function setL(l){{
+  document.getElementById('b-en').classList.toggle('act', l==='en');
+  document.getElementById('b-ja').classList.toggle('act', l==='ja');
+  document.querySelectorAll('[data-en]').forEach(el=>{{ el.textContent = el.getAttribute('data-'+l); }});
+}}
+</script>
+</body>
+</html>"""
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if "--selftest" in argv:
@@ -595,16 +677,19 @@ def main(argv: list[str] | None = None) -> int:
                    help="do not even up the two arms' melting temperatures")
     s.add_argument("--flank", type=int, default=12, help="quikchange starting flank")
     s.add_argument("--anneal", type=int, default=20, help="around-the-horn annealing length")
+    s.add_argument("--html", help="write a standalone interactive HTML bench card")
     f = sub.add_parser("infusion", help="homology-arm primers for an insert")
     f.add_argument("--insert", required=True)
     f.add_argument("--vector-up", required=True, dest="vector_up")
     f.add_argument("--vector-down", required=True, dest="vector_down")
     f.add_argument("--arm", type=int, default=15)
     f.add_argument("--tm", type=float, default=60.0)
+    f.add_argument("--html", help="write a standalone interactive HTML bench card")
     j = sub.add_parser("junction", help="the primer pair joining two fragments")
     j.add_argument("--upstream", required=True)
     j.add_argument("--downstream", required=True)
     j.add_argument("--arm", type=int, default=15)
+    j.add_argument("--html", help="write a standalone interactive HTML bench card")
     a = ap.parse_args(argv)
 
     try:
@@ -620,6 +705,11 @@ def main(argv: list[str] | None = None) -> int:
     except (DesignError, SequenceError) as exc:
         print(f"  cannot design: {exc}")
         return 1
+    if getattr(a, 'html', None):
+        import pathlib as _pl
+        _p = _pl.Path(a.html)
+        _p.parent.mkdir(parents=True, exist_ok=True)
+        _p.write_text(render_design_html(d), encoding='utf-8')
     print(format_design(d))
     return 0
 

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>clonebench — Primer Design Report</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f8fafc;color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;padding:24px}
+  .wrap{max-width:980px;margin:0 auto}
+  .hdr{background:#0f172a;color:#f8fafc;padding:16px 22px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+  .hdr h1{font-size:17px;font-weight:700}
+  .btn{border:1px solid #475569;background:#1e293b;color:#e2e8f0;padding:6px 12px;border-radius:7px;font-size:12px;cursor:pointer;text-decoration:none;font-weight:600}
+  .btn.act{background:#2563eb;border-color:#3b82f6;color:#fff}
+  .panel{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px;margin-bottom:14px}
+  .ok{background:#dcfce7;color:#166534;border:1px solid #86efac;padding:10px 14px;border-radius:8px;font-weight:700;margin-bottom:14px}
+  .warn{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:10px 14px;border-radius:8px;font-weight:700;margin-bottom:14px}
+  pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow-x:auto;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5}
+  .seq{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:#f1f5f9;padding:8px 10px;border-radius:6px;word-break:break-all;margin-top:4px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  td,th{padding:6px 10px;border-bottom:1px solid #e2e8f0;text-align:left;font-family:"SF Mono",Menlo,Consolas,monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 data-en="clonebench — Mutagenesis &amp; Homology-Arm Primer Report" data-ja="clonebench — 部位特異的変異・相同アームプライマー設計レポート">clonebench — Mutagenesis &amp; Homology-Arm Primer Report</h1>
+      <div style="font-size:12px;color:#94a3b8;margin-top:3px" data-en="100% Standalone HTML (Zero Network · SantaLucia 1998 Nearest-Neighbour Tm)" data-ja="完全スタンドアロンHTML（通信ゼロ・SantaLucia最近接塩基対モデル）">100% Standalone HTML (Zero Network · SantaLucia 1998 Nearest-Neighbour Tm)</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <a class="btn" href="https://polyketide.github.io/clonebench/" target="_blank" rel="noopener" data-en="🌐 Open Live Web App" data-ja="🌐 ブラウザ版を開く">🌐 Open Live Web App</a>
+      <button class="btn act" id="b-en" onclick="setL('en')">EN</button>
+      <button class="btn" id="b-ja" onclick="setL('ja')">日本語</button>
+    </div>
+  </div>
+  <div class="warn" id="verdict" data-en="⚠ One or more primer quality flags triggered — inspect table below" data-ja="⚠ 品質フラグあり — 下表を確認してください">⚠ One or more primer quality flags triggered — inspect table below</div>
+  <div class="panel">
+    <div style="font-weight:700;margin-bottom:8px" data-en="Orderable Oligonucleotides (5' → 3')" data-ja="発注用オリゴ配列 (5' → 3')">Orderable Oligonucleotides (5' → 3')</div>
+    <div style="font-size:12px;color:#64748b;margin-top:6px">Forward:</div><div class="seq"></div>
+    <div style="font-size:12px;color:#64748b;margin-top:10px">Reverse:</div><div class="seq"></div>
+  </div>
+  <div class="panel">
+    <div style="font-weight:700;margin-bottom:8px" data-en="Detailed Design &amp; Gate Verification" data-ja="設計詳細およびゲート検証結果">Detailed Design &amp; Gate Verification</div>
+    <pre>  residue 36: A (GCT) -&gt; A (GCT); the old residue comes from your sequence, so confirm the frame and the numbering
+  the residue already is the target: check the numbering
+  forward, partial overlap 15 bp                   5'-GACATCGCTCATACTCCGGGCGTGGCTG-3'  (28 nt, Tm 68.9 C)
+  reverse, partial overlap                         5'-AGTATGAGCGATGTCATACAGAGACAGTTCAGAAC-3'  (35 nt, Tm 61.0 C)
+  correctness REVIEW (* = structural invariant, cannot fail by construction): only the target changed=False arms match wild type*=True arm sites found=1/1 (1 each is right) under 36 nt*=True 3' G or C=True no self-dimer=True
+  balance (advisory, not part of correctness above) -- overlap 15 bp at Tm 42.1 C; forward 68.9 C (arm 57.4), reverse 61.0 C (arm 47.2); gap 7.9/10.2 C -&gt; IMBALANCED, review
+  note: Both primers carry the mutation in the shared 15 bp overlap and extend outward on unique 3' arms. Amplify the whole plasmid, check the full-length product on a gel, digest the parental template with DpnI, then transform: the overlap circularises by annealing, so no ligase and no 5' phosphate. A flagged G or C run is usually native and then a job for the reaction chemistry rather than a redesign -- but the chosen codon is inside the primer too, so check whether the run is one you just introduced, and if it is, force another codon with --codon. The off-target search covered the coding sequence only.
+  you still have to confirm the frame, the numbering and the off-targets, and sequence every clone end to end.</pre>
+    <table><thead><tr><th>Gate</th><th>Status</th></tr></thead><tbody><tr><td>within_length_cap</td><td style='color:#166534;font-weight:700'>PASS</td></tr><tr><td>arms_match_wild_type</td><td style='color:#166534;font-weight:700'>PASS</td></tr><tr><td>single_site</td><td style='color:#166534;font-weight:700'>PASS</td></tr><tr><td>both_end_gc</td><td style='color:#166534;font-weight:700'>PASS</td></tr><tr><td>no_three_prime_self_dimer</td><td style='color:#166534;font-weight:700'>PASS</td></tr><tr><td>tm_balanced</td><td style='color:#b45309;font-weight:700'>FLAG</td></tr><tr><td>only_target_change</td><td style='color:#b45309;font-weight:700'>FLAG</td></tr></tbody></table>
+  </div>
+</div>
+<script>
+function setL(l){
+  document.getElementById('b-en').classList.toggle('act', l==='en');
+  document.getElementById('b-ja').classList.toggle('act', l==='ja');
+  document.querySelectorAll('[data-en]').forEach(el=>{ el.textContent = el.getAttribute('data-'+l); });
+}
+</script>
+</body>
+</html>

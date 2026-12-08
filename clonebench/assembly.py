@@ -248,6 +248,73 @@ def _selftest() -> int:
     return 0 if ok == n else 1
 
 
+
+def _asm_esc(s: object) -> str:
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def render_assembly_html(r: dict) -> str:
+    """Render a standalone zero-CDN offline HTML report (Mode B, EN / 日本語 switchable) for overlap assembly."""
+    joins = _asm_esc(r.get("joins", []))
+    prod = _asm_esc(r.get("product", ""))
+    topo = "circular" if r.get("circular") else "linear"
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>clonebench — Overlap Assembly Verification Report</title>
+<style>
+  *{{box-sizing:border-box;margin:0;padding:0}}
+  body{{background:#f8fafc;color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;padding:24px}}
+  .wrap{{max-width:960px;margin:0 auto}}
+  .hdr{{background:#0f172a;color:#f8fafc;padding:16px 22px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}}
+  .hdr h1{{font-size:17px;font-weight:700}}
+  .btn{{border:1px solid #475569;background:#1e293b;color:#e2e8f0;padding:6px 12px;border-radius:7px;font-size:12px;cursor:pointer;text-decoration:none;font-weight:600}}
+  .btn.act{{background:#2563eb;border-color:#3b82f6;color:#fff}}
+  .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}}
+  .card{{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px}}
+  .lbl{{font-size:11.5px;color:#64748b;font-weight:600;margin-bottom:4px}}
+  .val{{font-size:19px;font-weight:700;font-family:"SF Mono",Menlo,Consolas,monospace}}
+  .panel{{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px}}
+  pre{{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 data-en="clonebench — Overlap Assembly Product Verification" data-ja="clonebench — シームレス重複アセンブリ産物検証レポート">clonebench — Overlap Assembly Product Verification</h1>
+      <div style="font-size:12px;color:#94a3b8;margin-top:3px" data-en="100% Standalone HTML (Zero Network)" data-ja="完全スタンドアロンHTML（通信ゼロ）">100% Standalone HTML (Zero Network)</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <a class="btn" href="https://polyketide.github.io/clonebench/" target="_blank" rel="noopener" data-en="🌐 Open Live Web App" data-ja="🌐 ブラウザ版を開く">🌐 Open Live Web App</a>
+      <button class="btn act" id="b-en" onclick="setL('en')">EN</button>
+      <button class="btn" id="b-ja" onclick="setL('ja')">日本語</button>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="lbl" data-en="Topology" data-ja="トポロジー">Topology</div><div class="val">{topo}</div></div>
+    <div class="card"><div class="lbl" data-en="Product Length" data-ja="産物塩基長">Product Length</div><div class="val">{r['length']} bp</div></div>
+    <div class="card"><div class="lbl" data-en="GC Content" data-ja="GC 含量">GC Content</div><div class="val">{r['gc_percent']}%</div></div>
+    <div class="card"><div class="lbl" data-en="Junction Overlaps" data-ja="接合部重複長">Junction Overlaps</div><div class="val">{joins} bp</div></div>
+  </div>
+  <div class="panel">
+    <div style="font-weight:700;margin-bottom:8px" data-en="Predicted Assembled Sequence (5' → 3')" data-ja="予測アセンブリ完了配列 (5' → 3')">Predicted Assembled Sequence (5' → 3')</div>
+    <pre>{prod}</pre>
+  </div>
+</div>
+<script>
+function setL(l){{
+  document.getElementById('b-en').classList.toggle('act', l==='en');
+  document.getElementById('b-ja').classList.toggle('act', l==='ja');
+  document.querySelectorAll('[data-en]').forEach(el=>{{ el.textContent = el.getAttribute('data-'+l); }});
+}}
+</script>
+</body>
+</html>"""
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if "--selftest" in argv:
@@ -260,6 +327,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--min-overlap", type=int, default=DEFAULT_MIN_OVERLAP)
     ap.add_argument("--linear", action="store_true", help="do not close the product into a circle")
     ap.add_argument("--print-sequence", action="store_true")
+    ap.add_argument("--html", help="write a standalone interactive HTML assembly report")
     a = ap.parse_args(argv)
 
     try:
@@ -290,6 +358,11 @@ def main(argv: list[str] | None = None) -> int:
               f"one of several, so check it is the one you meant")
     if a.print_sequence:
         print(r["product"])
+    if a.html:
+        import pathlib as _pl
+        _p = _pl.Path(a.html)
+        _p.parent.mkdir(parents=True, exist_ok=True)
+        _p.write_text(render_assembly_html(r), encoding="utf-8")
     print("  the ideal product: good for catching a design mistake, not for predicting the reaction")
     return 0
 
