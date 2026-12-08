@@ -24,6 +24,21 @@ python -m clonebench --selftest
 
 *Generated offline by `examples/generate_figure.py` directly from `clonebench.primers`, `clonebench.assembly`, and `clonebench.cloning`.*
 
+## Quick Demo (Input → Command → Output)
+
+| Step | Clickable sample file(s) | Format & contents |
+| :--- | :--- | :--- |
+| **Input** | [`examples/demo/target_cds.fasta`](examples/demo/target_cds.fasta) · [`linear_vector.fasta`](examples/demo/linear_vector.fasta) · [`insert_amplicon.fasta`](examples/demo/insert_amplicon.fasta) | In-frame 240-bp enzyme coding sequence and linearised vector + 18-bp homology-arm insert FASTAs |
+| **Runner** | [`examples/demo/run_demo.sh`](examples/demo/run_demo.sh) | Reproducible primer design & overlap assembly check script |
+| **Output** | [`examples/demo/sdm_D36A_output.txt`](examples/demo/sdm_D36A_output.txt) · [`examples/demo/assembly_output.txt`](examples/demo/assembly_output.txt) | Partially overlapping `D36A` SDM primer pair (SantaLucia nearest-neighbour `Tm` & self-dimer audit) and predicted circular assembly product |
+
+```bash
+python3 -m clonebench primers sdm --cds @examples/demo/target_cds.fasta --res 36 --to A
+python3 -m clonebench assembly --vector @examples/demo/linear_vector.fasta --insert @examples/demo/insert_amplicon.fasta
+```
+
+![clonebench CLI terminal run screenshot](examples/demo/terminal_demo.png)
+
 ## Contents
 
 - [What it does](#what-it-does)

@@ -1,0 +1,3 @@
+  2 fragments (vector + 1 insert(s)); junction arms [18, 18] bp
+  predicted circular product: 405 bp, 56.5% GC
+  the ideal product: good for catching a design mistake, not for predicting the reaction

@@ -1,0 +1,8 @@
+  residue 36: A (GCT) -> A (GCT); the old residue comes from your sequence, so confirm the frame and the numbering
+  the residue already is the target: check the numbering
+  forward, partial overlap 15 bp                   5'-GACATCGCTCATACTCCGGGCGTGGCTG-3'  (28 nt, Tm 68.9 C)
+  reverse, partial overlap                         5'-AGTATGAGCGATGTCATACAGAGACAGTTCAGAAC-3'  (35 nt, Tm 61.0 C)
+  correctness REVIEW (* = structural invariant, cannot fail by construction): only the target changed=False arms match wild type*=True arm sites found=1/1 (1 each is right) under 36 nt*=True 3' G or C=True no self-dimer=True
+  balance (advisory, not part of correctness above) -- overlap 15 bp at Tm 42.1 C; forward 68.9 C (arm 57.4), reverse 61.0 C (arm 47.2); gap 7.9/10.2 C -> IMBALANCED, review
+  note: Both primers carry the mutation in the shared 15 bp overlap and extend outward on unique 3' arms. Amplify the whole plasmid, check the full-length product on a gel, digest the parental template with DpnI, then transform: the overlap circularises by annealing, so no ligase and no 5' phosphate. A flagged G or C run is usually native and then a job for the reaction chemistry rather than a redesign -- but the chosen codon is inside the primer too, so check whether the run is one you just introduced, and if it is, force another codon with --codon. The off-target search covered the coding sequence only.
+  you still have to confirm the frame, the numbering and the off-targets, and sequence every clone end to end.
