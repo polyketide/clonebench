@@ -11,3 +11,4 @@ dist/
 *.fasta
 *.gb
 *.ab1
+!examples/demo/*.fasta
