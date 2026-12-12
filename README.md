@@ -2,10 +2,7 @@
 
 [![ci](https://github.com/polyketide/clonebench/actions/workflows/ci.yml/badge.svg)](https://github.com/polyketide/clonebench/actions/workflows/ci.yml) [![webapp](https://img.shields.io/badge/Web_App-Live_(Zero--Install_·_EN%2F日本語)-2563eb)](https://polyketide.github.io/clonebench/)
 
-The arithmetic you do on the back of a glove box before a cloning experiment, written down so it is the
-same every time: melting temperatures, annealing temperatures, extension times, nanograms to picomoles,
-insert-to-vector ratios, mutagenesis primers, the predicted product of an overlap assembly, and a reader
-for SnapGene `.dna` files.
+A zero-dependency molecular cloning workbench and **6-tab browser primer design & plasmid map platform** (running locally in WebAssembly with `0` bytes uploaded, plus offline single-file HTML reports and a Python stdlib CLI): PCR & restriction/In-Fusion cloning primers, N/C-terminal tag & protease-site fusion primers, Sanger sequencing walking planner with Eurofins `21 µL` tube prep, site-directed mutagenesis (SDM), multi-fragment Gibson/In-Fusion plasmid maps with internal repeat detection, SnapGene `.dna` inspection, and a unified Oligo Order Cart (CSV/TSV).
 
 **No dependencies.** The whole package is standard library, and a test fails if that stops being true.
 It runs on a bare Python 3.10 or newer, which means it also runs on a cluster node, inside CI, or in an
@@ -30,26 +27,37 @@ python -m clonebench --selftest
 | :--- | :--- | :--- |
 | **Input** | [`examples/demo/target_cds.fasta`](examples/demo/target_cds.fasta) · [`linear_vector.fasta`](examples/demo/linear_vector.fasta) · [`insert_amplicon.fasta`](examples/demo/insert_amplicon.fasta) | In-frame 240-bp enzyme coding sequence and linearised vector + 18-bp homology-arm insert FASTAs |
 | **Runner** | [`examples/demo/run_demo.sh`](examples/demo/run_demo.sh) | Reproducible primer design & overlap assembly check script |
-| **Output** | [`examples/demo/sdm_D36A_output.txt`](examples/demo/sdm_D36A_output.txt) · [`examples/demo/assembly_output.txt`](examples/demo/assembly_output.txt) | Partially overlapping `D36A` SDM primer pair (SantaLucia nearest-neighbour `Tm` & self-dimer audit) and predicted circular assembly product |
+| **CLI Output** | [`examples/demo/sdm_D36A_output.txt`](examples/demo/sdm_D36A_output.txt) · [`examples/demo/assembly_output.txt`](examples/demo/assembly_output.txt) | Partially overlapping SDM primer pair (`Tm` & self-dimer audit) and predicted circular assembly product |
+| **Mode B HTML** | [`pcr_NdeI_XhoI_report.html`](examples/demo/pcr_NdeI_XhoI_report.html) · [`tag_Chis6_report.html`](examples/demo/tag_Chis6_report.html) · [`seqplan_demo_report.html`](examples/demo/seqplan_demo_report.html) · [`sdm_D34A_report.html`](examples/demo/sdm_D34A_report.html) · [`assembly_report.html`](examples/demo/assembly_report.html) | Standalone zero-CDN interactive HTML reports with SVG maps, coverage plots, and EN / 日本語 toggle |
 
 ```bash
-python3 -m clonebench primers sdm --cds @examples/demo/target_cds.fasta --res 36 --to A
-python3 -m clonebench assembly --vector @examples/demo/linear_vector.fasta --insert @examples/demo/insert_amplicon.fasta
+python3 -m clonebench primers amplify --template @examples/demo/target_cds.fasta --mode restriction --re-fwd NdeI --re-rev XhoI --html examples/demo/pcr_NdeI_XhoI_report.html
+python3 -m clonebench primers tag --cds @examples/demo/target_cds.fasta --pos C --tag his6 --linker gs --html examples/demo/tag_Chis6_report.html
+python3 -m clonebench primers seqplan --seq @examples/demo/target_cds.fasta --linear --target 102 --html examples/demo/seqplan_demo_report.html
+python3 -m clonebench primers sdm --cds @examples/demo/target_cds.fasta --res 34 --to A --html examples/demo/sdm_D34A_report.html
+python3 -m clonebench assembly --vector @examples/demo/linear_vector.fasta --insert @examples/demo/insert_amplicon.fasta --html examples/demo/assembly_report.html
 ```
 
 ![clonebench CLI terminal run screenshot](examples/demo/terminal_demo.png)
 
 
-### Interactive HTML: Choose Mode A (Browser) or Mode B (CLI `--html`)
+### Interactive Web App (Mode A) & Offline HTML Reports (Mode B)
 
-- **Mode A (Zero-Install Browser App)**: **[▶ Open Live Web App (`https://polyketide.github.io/clonebench/`)](https://polyketide.github.io/clonebench/)** — runs the unmodified Python stdlib package locally in your browser via WebAssembly (`EN / 日本語` toggle, `0` bytes uploaded to any server, one-click offline `.html` export).
-- **Mode B (Offline Single-File HTML from CLI)**: generate a zero-CDN standalone interactive file ([`examples/demo/sdm_D36A_report.html`](examples/demo/sdm_D36A_report.html)) for local review or automated pipelines:
+- **Mode A (Zero-Install 6-Tab Browser Workbench)**: **[▶ Open Live Web App (`https://polyketide.github.io/clonebench/`)](https://polyketide.github.io/clonebench/)** — runs the unmodified Python stdlib package locally in your browser via WebAssembly (`EN / 日本語` toggle, `0` bytes uploaded to any server):
+  1. **PCR & Cloning Primers**: plain amplification, 20 restriction enzymes + 5' clamps + internal cut detection, or In-Fusion homology arms + integrated polymerase cycling program & reaction mix.
+  2. **Tag & Fusion Primers**: N/C-terminus tags (`6×His`/`8×His`/`10×His`/`pQTev 7×His-TEV`/`Strep-II`/`FLAG`/`HA`/`Myc`/`AviTag`), protease sites (`TEV`/`HRV 3C`/`Thrombin`/`Factor Xa`), codon-alternating anti-homopolymer reverse translation, `pcr_overhang` vs `aroundhorn_plasmid` split-tail, and ΔMW (kDa).
+  3. **Sanger Sequencing Planner**: auto-detects 12 universal vector primers (`T7 promoter`/`T7 terminator`/`M13`/`pBAD`/`pGEX`), designs bidirectional walking primers avoiding ≥ 6 bp MCS palindromes and 50 bp dye-blob blind zones, plots the interactive Coverage Map, and computes **Eurofins Genomics Japan `21 µL` Value Read Premix** tube prep.
+  4. **SDM Mutagenesis**: `partial_overlap` / `quikchange` / `aroundhorn`, full-length CDS map (GC%, repeats, primers), base-level dsDNA overlap alignment, and 7-gate checks.
+  5. **Gibson / In-Fusion Assembly & Plasmid Map**: circular & linear multi-fragment plasmid maps with clickable overlap junctions, internal direct/inverted repeat chords, ORFs, unique restriction sites, and tube molar stoichiometry.
+  6. **Plasmid / SnapGene (`.dna`) Map**: local binary `.dna` / FASTA parser rendering native features, mapped primers, ORFs, unique sites, and internal repeats, plus one-click handoff to Sanger sequencing planning.
+  - **Unified Oligo Order Cart (`🛒 Oligo Cart`)**: one-click add from any tab with automatic `Desalt` / `PAGE (>60 nt)` purification tagging and CSV / Eurofins-IDT TSV export.
+- **Mode B (Offline Single-File HTML from CLI)**: append `--html <out.html>` to `primers` (`amplify`, `tag`, `seqplan`, `sdm`, `infusion`, `junction`) or `assembly` to generate a zero-CDN standalone report.
 
-```bash
-python3 -m clonebench primers sdm --cds @examples/demo/target_cds.fasta --res 36 --to A --html examples/demo/sdm_D36A_report.html
-```
+![clonebench 6-tab PCR and cloning primer workbench](examples/demo/webapp_preview.png)
 
-![clonebench interactive browser web app preview](examples/demo/webapp_preview.png)
+![clonebench Sanger sequencing coverage map and Eurofins 21 uL calculator](examples/demo/sanger_planner_preview.png)
+
+![clonebench 3-fragment circular plasmid map with repeat chords and junction zoom](examples/demo/plasmid_map_preview.png)
 
 ## Contents
 
@@ -68,7 +76,7 @@ python3 -m clonebench primers sdm --cds @examples/demo/target_cds.fasta --res 36
 | module | question it answers | network |
 |---|---|---|
 | `pcr` | what temperature, how long, what goes in the tube | none |
-| `primers` | which primers for this point mutation, or for this junction | none |
+| `primers` | PCR amplification, restriction/In-Fusion tails, N/C-term fusion tags, Sanger sequencing planner & SDM primers | none |
 | `cloning` | how many picomoles is that, and how much insert do I add | none |
 | `assembly` | what will this assembly actually produce | none |
 | `snapgene` | what is in this `.dna` file, and in this folder of them | none |
@@ -138,6 +146,9 @@ Baumann and Reymond (2004, *Nucleic Acids Res* 32:e115) and was benchmarked by X
 `--method aroundhorn` the back-to-back pair that needs phosphorylated ends and a ligase.
 
 ```bash
+python -m clonebench.primers amplify --template @gene.fa --mode restriction --re-fwd NdeI --re-rev XhoI --html pcr.html
+python -m clonebench.primers tag --cds @gene.fa --pos C --tag his6 --linker gs --html tag.html
+python -m clonebench.primers seqplan --seq @plasmid.fa --circular --conc 100 --html seqplan.html
 python -m clonebench.primers sdm --cds @gene.fa --res 71 --to R
 python -m clonebench.primers sdm --cds @gene.fa --res 71 --to R --full @plasmid.fa
 python -m clonebench.primers infusion --insert @ins.fa --vector-up @vec.fa --vector-down @vec.fa
