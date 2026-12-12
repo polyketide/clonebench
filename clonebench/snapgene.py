@@ -113,7 +113,8 @@ def parse(path: str) -> dict:
     with open(path, "rb") as fh:
         data = fh.read()
     out = {"length": None, "topology": "unknown", "sequence": None, "features": 0,
-           "primers": [], "unknown_segments": [], "parse_errors": [], "looks_like_snapgene": False}
+           "feature_list": [], "primers": [], "unknown_segments": [], "parse_errors": [],
+           "looks_like_snapgene": False}
     i, n = 0, len(data)
     while i < n:
         seg_type = data[i]
@@ -146,7 +147,30 @@ def parse(path: str) -> dict:
         elif seg_type == SEGMENT_FEATURES:
             try:
                 root = ET.fromstring(payload.decode("utf-8", "replace"))
-                out["features"] = len(list(root.iter("Feature")))
+                feats = list(root.iter("Feature"))
+                out["features"] = len(feats)
+                for feat in feats:
+                    fname = feat.get("name", "")
+                    ftype = feat.get("type", "")
+                    fdir = feat.get("directionality", "1")
+                    for seg_el in feat.iter("Segment"):
+                        rng = seg_el.get("range", "")
+                        if "-" not in rng:
+                            continue
+                        p0, p1 = rng.split("-", 1)
+                        try:
+                            s0 = int(p0) - 1
+                            e0 = int(p1)
+                        except ValueError:
+                            continue
+                        out["feature_list"].append({
+                            "name": fname or ftype or "Feature",
+                            "type": ftype,
+                            "direction": "-" if fdir in ("2", "-", "reverse") else "+",
+                            "start": max(0, s0),
+                            "end": max(0, e0),
+                            "color": seg_el.get("color", "#0f766e"),
+                        })
             except ET.ParseError as exc:
                 out["parse_errors"].append(f"feature block did not parse: {exc}")
         elif seg_type not in (SEGMENT_SEQUENCE, SEGMENT_PRIMERS, SEGMENT_FEATURES):

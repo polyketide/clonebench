@@ -7,24 +7,26 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#f8fafc;color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;padding:24px}
-  .wrap{max-width:960px;margin:0 auto}
+  .wrap{max-width:1020px;margin:0 auto}
   .hdr{background:#0f172a;color:#f8fafc;padding:16px 22px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
   .hdr h1{font-size:17px;font-weight:700}
   .btn{border:1px solid #475569;background:#1e293b;color:#e2e8f0;padding:6px 12px;border-radius:7px;font-size:12px;cursor:pointer;text-decoration:none;font-weight:600}
   .btn.act{background:#2563eb;border-color:#3b82f6;color:#fff}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
   .card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px}
   .lbl{font-size:11.5px;color:#64748b;font-weight:600;margin-bottom:4px}
-  .val{font-size:19px;font-weight:700;font-family:"SF Mono",Menlo,Consolas,monospace}
-  .panel{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px}
+  .val{font-size:18px;font-weight:700;font-family:"SF Mono",Menlo,Consolas,monospace}
+  .panel{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px;margin-bottom:14px}
   pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+  td,th{padding:6px 10px;border-bottom:1px solid #e2e8f0;text-align:left}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hdr">
     <div>
-      <h1 data-en="clonebench — Overlap Assembly Product Verification" data-ja="clonebench — シームレス重複アセンブリ産物検証レポート">clonebench — Overlap Assembly Product Verification</h1>
+      <h1 data-en="clonebench — Overlap Assembly Product &amp; Plasmid Map" data-ja="clonebench — シームレス重複アセンブリ・プラスミド全体図">clonebench — Overlap Assembly Product &amp; Plasmid Map</h1>
       <div style="font-size:12px;color:#94a3b8;margin-top:3px" data-en="100% Standalone HTML (Zero Network)" data-ja="完全スタンドアロンHTML（通信ゼロ）">100% Standalone HTML (Zero Network)</div>
     </div>
     <div style="display:flex;gap:8px">
@@ -38,6 +40,62 @@
     <div class="card"><div class="lbl" data-en="Product Length" data-ja="産物塩基長">Product Length</div><div class="val">405 bp</div></div>
     <div class="card"><div class="lbl" data-en="GC Content" data-ja="GC 含量">GC Content</div><div class="val">56.5%</div></div>
     <div class="card"><div class="lbl" data-en="Junction Overlaps" data-ja="接合部重複長">Junction Overlaps</div><div class="val">[18, 18] bp</div></div>
+    <div class="card"><div class="lbl" data-en="Internal Repeats" data-ja="内部反復配列">Internal Repeats</div><div class="val">2</div></div>
+  </div>
+  <div class="panel">
+    <div style="font-weight:700;margin-bottom:8px" data-en="Overall Construct Map (Fragments, Overlaps, Repeats, ORFs &amp; Unique Sites)" data-ja="全体マップ（断片・重複接合部・反復配列・ORF・ユニーク制限酵素サイト）">Overall Construct Map (Fragments, Overlaps, Repeats, ORFs &amp; Unique Sites)</div>
+    <svg viewBox="0 0 900 500" width="100%" style="max-width:900px;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+<rect width="900" height="500" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<circle cx="305.0" cy="250.0" r="146.0" fill="none" stroke="#e2e8f0" stroke-width="16"/>
+<circle cx="305.0" cy="250.0" r="100.0" fill="none" stroke="#cbd5e1" stroke-dasharray="2,3" stroke-width="0.9"/>
+<polygon points="309.5,147.3 318.7,146.2 328.5,144.2 336.5,150.2 343.3,157.6 352.5,158.8 361.2,161.7 360.2,178.1 382.0,166.0 375.3,185.6 386.6,187.4 389.3,196.3 397.8,201.7 405.1,208.5 404.8,218.5 393.5,230.4 406.9,236.6 400.2,245.8 407.7,254.5 413.4,264.3 398.1,270.6 408.4,282.6 397.4,288.3 389.6,294.0 387.0,302.2 376.9,305.2 372.5,311.9 372.6,323.7 360.2,321.9 354.2,327.3 349.0,334.6 343.3,342.4 337.6,353.4 328.7,356.7 319.1,357.5 309.4,349.9 300.2,359.2 290.9,357.5 281.3,356.7 273.5,349.8 269.9,334.6 256.7,342.8 246.8,341.4 244.1,329.3 237.4,323.7 233.3,315.7 229.4,308.0 220.7,303.7 213.8,297.5 212.6,288.3 196.3,284.3 202.8,272.7 201.2,263.7 207.9,254.2 209.8,245.8 205.9,236.9 210.1,229.0 205.2,218.5 215.2,212.8 212.2,201.7 216.7,193.8 223.4,187.4 227.8,179.3 234.3,172.8 242.4,168.4 251.3,165.7 257.5,158.8 264.9,153.3 274.9,154.6 281.5,144.2 290.7,141.6 300.2,140.8" fill="#0284c7" fill-opacity="0.12" stroke="#0284c7" stroke-width="1.2"/>
+<path d="M328.3,126.2 Q305.0,250.0 334.1,127.4" fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.72"/>
+<path d="M328.3,126.2 Q305.0,250.0 339.7,128.9" fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.72"/>
+<path d="M 372.04 351.93 A 122.00 122.00 0 1 1 354.62 138.55" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+<path d="M 305.00 104.00 A 146.00 146.00 0 0 1 385.23 371.98" fill="none" stroke="#0f766e" stroke-width="15" opacity="0.9"/>
+<path d="M 415.74 345.14 A 146.00 146.00 0 1 1 345.24 109.66" fill="none" stroke="#2563eb" stroke-width="15" opacity="0.9"/>
+<path d="M 415.74 345.14 A 146.00 146.00 0 0 1 385.23 371.98" fill="none" stroke="#f59e0b" stroke-width="19"/>
+<path d="M 415.74 345.14 A 146.00 146.00 0 0 1 385.23 371.98" fill="none" stroke="#ffffff" stroke-width="2"/>
+<line x1="408.0" y1="367.1" x2="421.2" y2="382.2" stroke="#d97706" stroke-width="1.3"/>
+<text x="425.2" y="385.2" text-anchor="start" font-size="9.5" font-weight="700" fill="#b45309">J1: 18bp (37.2°C)</text>
+<path d="M 305.00 104.00 A 146.00 146.00 0 0 1 345.24 109.66" fill="none" stroke="#f59e0b" stroke-width="19"/>
+<path d="M 305.00 104.00 A 146.00 146.00 0 0 1 345.24 109.66" fill="none" stroke="#ffffff" stroke-width="2"/>
+<line x1="326.7" y1="95.5" x2="329.5" y2="75.7" stroke="#d97706" stroke-width="1.3"/>
+<text x="329.5" y="78.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">J2: 18bp (58.6°C)</text>
+<circle cx="305.0" cy="250.0" r="46" fill="#ffffff" fill-opacity="0.92"/>
+<text x="305.0" y="242.0" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">405 bp</text>
+<text x="305.0" y="260.0" text-anchor="middle" font-size="11" fill="#475569">circular · 56.5% GC</text>
+<rect x="576" y="34" width="286" height="432" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="590" y="56" font-size="12" font-weight="700" fill="#0f172a">Construct Fragments &amp; Layers</text>
+<rect x="590" y="71" width="11" height="11" rx="2" fill="#0f766e"/>
+<text x="608" y="80" font-size="10.5" font-weight="600" fill="#1e293b">Vector (165 bp, 51% GC)</text>
+<rect x="590" y="91" width="11" height="11" rx="2" fill="#2563eb"/>
+<text x="608" y="100" font-size="10.5" font-weight="600" fill="#1e293b">Insert 1 (276 bp, 59% GC)</text>
+<rect x="590" y="121" width="11" height="11" rx="2" fill="#f59e0b"/>
+<text x="608" y="130" font-size="10.5" fill="#334155">Overlap Junctions (2)</text>
+<rect x="590" y="142" width="11" height="11" rx="2" fill="#10b981"/>
+<text x="608" y="151" font-size="10.5" fill="#334155">Predicted ORFs &gt;=150 bp (1)</text>
+<rect x="590" y="163" width="11" height="11" rx="2" fill="#2563eb"/>
+<text x="608" y="172" font-size="10.5" fill="#334155">Direct Repeats &gt;=12 bp (2)</text>
+<rect x="590" y="184" width="11" height="11" rx="2" fill="#dc2626"/>
+<text x="608" y="193" font-size="10.5" fill="#334155">Inverted Repeats &gt;=12 bp (0)</text>
+<rect x="590" y="205" width="11" height="11" rx="2" fill="#0284c7"/>
+<text x="608" y="214" font-size="10.5" fill="#334155">Inner GC% Ring</text>
+<rect x="590" y="226" width="11" height="11" rx="2" fill="#475569"/>
+<text x="608" y="235" font-size="10.5" fill="#334155">Unique Restriction Sites (2)</text>
+</svg>
+  </div>
+  <div class="panel">
+    <div style="font-weight:700;margin-bottom:8px" data-en="Junction-by-Junction Overlap Alignment" data-ja="接合部ごとの重複領域（オーバーラップ）詳細">Junction-by-Junction Overlap Alignment</div>
+    <div style="border:1px solid #e2e8f0;border-radius:8px;padding:12px;margin-bottom:10px;background:#f8fafc"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;font-size:12.5px"><strong>J1: Vector → Insert 1</strong><span style="font-family:monospace;color:#475569">pos 147..165 · 18 bp · Tm 37.2 °C · 28% GC</span></div><div style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;overflow-x:auto;font-family:SF Mono,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;white-space:pre">5' <span style="color:#64748b">TTTTGGTTTAACTT</span><span style="background:#fef08a;color:#92400e;font-weight:700;padding:1px 3px;border-radius:3px">TAAGAAGGAGATATACAT</span><span style="color:#64748b">ATGAAAGTCGCTGT</span> 3'
+   <span style='color:#475569'>||||||||||||||||||||||||||||||||||||||||||||||</span>
+3' <span style="color:#64748b">AAAACCAAATTGAA</span><span style="background:#fde68a;color:#78350f;font-weight:700;padding:1px 3px;border-radius:3px">ATTCTTCCTCTATATGTA</span><span style="color:#64748b">TACTTTCAGCGACA</span> 5'</div></div><div style="border:1px solid #e2e8f0;border-radius:8px;padding:12px;margin-bottom:10px;background:#f8fafc"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;font-size:12.5px"><strong>J2: Insert 1 → Vector</strong><span style="font-family:monospace;color:#475569">pos 0..18 · 18 bp · Tm 58.6 °C · 67% GC</span></div><div style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;overflow-x:auto;font-family:SF Mono,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;white-space:pre">5' <span style="color:#64748b">CGGCTGGCGTGCCG</span><span style="background:#fef08a;color:#92400e;font-weight:700;padding:1px 3px;border-radius:3px">CTCGAGCACCACCACCAC</span><span style="color:#64748b">CACCACTGAGATCC</span> 3'
+   <span style='color:#475569'>||||||||||||||||||||||||||||||||||||||||||||||</span>
+3' <span style="color:#64748b">GCCGACCGCACGGC</span><span style="background:#fde68a;color:#78350f;font-weight:700;padding:1px 3px;border-radius:3px">GAGCTCGTGGTGGTGGTG</span><span style="color:#64748b">GTGGTGACTCTAGG</span> 5'</div></div>
+  </div>
+  <div class="panel">
+    <div style="font-weight:700;margin-bottom:8px" data-en="Internal Repeat Audit (≥ 12 bp)" data-ja="内部反復配列チェック（12 bp 以上）">Internal Repeat Audit (≥ 12 bp)</div>
+    <table><thead><tr><th>Kind</th><th>Len</th><th>Site 1</th><th>Site 2</th><th>Sequence</th></tr></thead><tbody><tr><td>direct</td><td>12 bp</td><td>6..18</td><td>9..21</td><td style='font-family:monospace;word-break:break-all'>CACCACCACCAC</td></tr><tr><td>direct</td><td>12 bp</td><td>6..18</td><td>12..24</td><td style='font-family:monospace;word-break:break-all'>CACCACCACCAC</td></tr></tbody></table>
   </div>
   <div class="panel">
     <div style="font-weight:700;margin-bottom:8px" data-en="Predicted Assembled Sequence (5' → 3')" data-ja="予測アセンブリ完了配列 (5' → 3')">Predicted Assembled Sequence (5' → 3')</div>

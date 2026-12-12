@@ -7,7 +7,7 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#f8fafc;color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;padding:24px}
-  .wrap{max-width:980px;margin:0 auto}
+  .wrap{max-width:1020px;margin:0 auto}
   .hdr{background:#0f172a;color:#f8fafc;padding:16px 22px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
   .hdr h1{font-size:17px;font-weight:700}
   .btn{border:1px solid #475569;background:#1e293b;color:#e2e8f0;padding:6px 12px;border-radius:7px;font-size:12px;cursor:pointer;text-decoration:none;font-weight:600}
@@ -15,7 +15,7 @@
   .panel{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px;margin-bottom:14px}
   .ok{background:#dcfce7;color:#166534;border:1px solid #86efac;padding:10px 14px;border-radius:8px;font-weight:700;margin-bottom:14px}
   .warn{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:10px 14px;border-radius:8px;font-weight:700;margin-bottom:14px}
-  pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow-x:auto;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5}
+  pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;white-space:pre-wrap;word-break:break-word;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5}
   .seq{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:#f1f5f9;padding:8px 10px;border-radius:6px;word-break:break-all;margin-top:4px}
   table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
   td,th{padding:6px 10px;border-bottom:1px solid #e2e8f0;text-align:left;font-family:"SF Mono",Menlo,Consolas,monospace}
@@ -35,10 +35,439 @@
     </div>
   </div>
   <div class="warn" id="verdict" data-en="⚠ One or more primer quality flags triggered — inspect table below" data-ja="⚠ 品質フラグあり — 下表を確認してください">⚠ One or more primer quality flags triggered — inspect table below</div>
+  
+  <div class="panel">
+    <div style="font-weight:700;margin-bottom:8px" data-en="CDS Map, GC% Profile, Repeats &amp; Primer Binding Overview" data-ja="CDS全体マップ・GC%分布・反復配列・プライマー結合位置">CDS Map, GC% Profile, Repeats &amp; Primer Binding Overview</div>
+    <svg viewBox="0 0 900 250" width="100%" style="max-width:900px;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+<rect width="900" height="250" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="44" y="22" font-size="11.5" font-weight="700" fill="#0f172a">CDS Map (0 – 240 bp · 80 aa)</text>
+<rect x="44" y="38" width="812" height="36" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+<line x1="44" y1="52.4" x2="856" y2="52.4" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="0.8"/>
+<text x="38" y="55.4" text-anchor="end" font-size="8.5" fill="#64748b">60%</text>
+<line x1="44" y1="59.6" x2="856" y2="59.6" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="0.8"/>
+<text x="38" y="62.6" text-anchor="end" font-size="8.5" fill="#64748b">40%</text>
+<path d="M79.5,55.1 L89.7,53.4 L99.8,50.0 L110.0,48.3 L120.1,48.3 L130.3,48.3 L140.4,46.6 L150.6,48.3 L160.7,46.6 L170.9,46.6 L181.0,46.6 L191.2,46.6 L201.3,44.8 L211.5,46.6 L221.6,50.0 L231.8,51.7 L241.9,51.7 L252.1,53.4 L262.2,51.7 L272.4,53.4 L282.5,53.4 L292.7,51.7 L302.8,53.4 L313.0,53.4 L323.1,55.1 L333.3,56.9 L343.4,58.6 L353.6,58.6 L363.7,58.6 L373.9,56.9 L384.0,58.6 L394.2,58.6 L404.3,56.9 L414.5,51.7 L424.6,51.7 L434.8,50.0 L444.9,48.3 L455.1,48.3 L465.2,46.6 L475.4,50.0 L485.5,53.4 L495.7,55.1 L505.8,56.9 L516.0,58.6 L526.1,60.3 L536.3,60.3 L546.4,56.9 L556.6,55.1 L566.7,56.9 L576.9,53.4 L587.0,55.1 L597.2,51.7 L607.3,51.7 L617.5,51.7 L627.6,53.4 L637.8,50.0 L647.9,51.7 L658.1,48.3 L668.2,50.0 L678.4,50.0 L688.5,51.7 L698.7,53.4 L708.8,53.4 L719.0,53.4 L729.1,55.1 L739.3,53.4 L749.4,53.4 L759.6,53.4 L769.7,51.7 L779.9,50.0 L790.0,50.0 L800.2,48.3 L810.3,48.3 L820.5,46.6" fill="none" stroke="#0284c7" stroke-width="1.5"/>
+<text x="44" y="33" font-size="8.5" font-weight="700" fill="#0284c7">GC%</text>
+<rect x="44" y="120" width="812" height="14" rx="4" fill="#e2e8f0" stroke="#94a3b8"/>
+<line x1="44.0" y1="134" x2="44.0" y2="139" stroke="#64748b" stroke-width="1"/>
+<text x="44.0" y="149" text-anchor="middle" font-size="8.5" fill="#475569">0</text>
+<line x1="213.2" y1="134" x2="213.2" y2="139" stroke="#64748b" stroke-width="1"/>
+<text x="213.2" y="149" text-anchor="middle" font-size="8.5" fill="#475569">50</text>
+<line x1="382.3" y1="134" x2="382.3" y2="139" stroke="#64748b" stroke-width="1"/>
+<text x="382.3" y="149" text-anchor="middle" font-size="8.5" fill="#475569">100</text>
+<line x1="551.5" y1="134" x2="551.5" y2="139" stroke="#64748b" stroke-width="1"/>
+<text x="551.5" y="149" text-anchor="middle" font-size="8.5" fill="#475569">150</text>
+<line x1="720.7" y1="134" x2="720.7" y2="139" stroke="#64748b" stroke-width="1"/>
+<text x="720.7" y="149" text-anchor="middle" font-size="8.5" fill="#475569">200</text>
+<rect x="378.9" y="117" width="50.8" height="20" rx="3" fill="#fef08a" stroke="#d97706" stroke-width="1.4"/>
+<line x1="404.3" y1="94" x2="404.3" y2="134" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="378.3" y="78" width="52" height="16" rx="4" fill="#dc2626"/>
+<text x="404.3" y="89" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">A36A</text>
+<line x1="378.9" y1="108" x2="469.7" y2="108" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+<polygon points="473.7,108 467.7,103.5 467.7,112.5" fill="#0d9488"/>
+<line x1="315.3" y1="158" x2="429.7" y2="158" stroke="#4f46e5" stroke-width="4" stroke-linecap="round"/>
+<polygon points="311.3,158 317.3,153.5 317.3,162.5" fill="#4f46e5"/>
+<rect x="44" y="228" width="10" height="10" rx="2" fill="#0d9488"/>
+<text x="58" y="236" font-size="9.5" fill="#334155">Fwd primer</text>
+<rect x="132.0" y="228" width="10" height="10" rx="2" fill="#4f46e5"/>
+<text x="146.0" y="236" font-size="9.5" fill="#334155">Rev primer</text>
+<rect x="220.0" y="228" width="10" height="10" rx="2" fill="#d97706"/>
+<text x="234.0" y="236" font-size="9.5" fill="#334155">Overlap</text>
+<rect x="290.0" y="228" width="10" height="10" rx="2" fill="#dc2626"/>
+<text x="304.0" y="236" font-size="9.5" fill="#334155">Mutation / Inv repeat</text>
+<rect x="444.0" y="228" width="10" height="10" rx="2" fill="#2563eb"/>
+<text x="458.0" y="236" font-size="9.5" fill="#334155">Direct repeat</text>
+<rect x="550.0" y="228" width="10" height="10" rx="2" fill="#f97316"/>
+<text x="564.0" y="236" font-size="9.5" fill="#334155">GC/AT run</text>
+</svg>
+  </div>
+  <div class="panel">
+    <div style="font-weight:700;margin-bottom:8px" data-en="Base-Level Overlap &amp; Mutagenic Primer Alignment" data-ja="塩基レベル重複領域（オーバーラップ）・変異プライマー整列図">Base-Level Overlap &amp; Mutagenic Primer Alignment</div>
+    <div style="overflow-x:auto;border-radius:10px"><svg viewBox="0 0 1028 222" width="1028" height="222" style="display:block" xmlns="http://www.w3.org/2000/svg">
+<rect width="1028" height="222" rx="10" fill="#0f172a"/>
+<rect x="506.0" y="22" width="202.5" height="156" rx="5" fill="#f59e0b" fill-opacity="0.14" stroke="#f59e0b" stroke-opacity="0.55" stroke-dasharray="4,3"/>
+<text x="607.2" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#fbbf24">Shared Overlap (15 bp · Tm 42.1°C)</text>
+<text x="116" y="42" text-anchor="end" font-size="10.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">Codon / AA</text>
+<text x="116" y="66" text-anchor="end" font-size="10.5" font-weight="700" fill="#2dd4bf" font-family="SF Mono, Menlo, Consolas, monospace">Fwd (5'→3')</text>
+<text x="116" y="94" text-anchor="end" font-size="10.5" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">Sense (5'→3')</text>
+<text x="116" y="110" text-anchor="end" font-size="10.5" font-weight="700" fill="#64748b" font-family="SF Mono, Menlo, Consolas, monospace">Pairing</text>
+<text x="116" y="126" text-anchor="end" font-size="10.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">Anti (3'←5')</text>
+<text x="116" y="154" text-anchor="end" font-size="10.5" font-weight="700" fill="#818cf8" font-family="SF Mono, Menlo, Consolas, monospace">Rev (3'←5')</text>
+<rect x="142.5" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="161.8" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">P</text>
+<rect x="183.0" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="202.2" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">S</text>
+<rect x="223.5" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="242.8" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<rect x="264.0" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="283.2" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">S</text>
+<rect x="304.5" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="323.8" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">E</text>
+<rect x="345.0" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="364.2" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">L</text>
+<rect x="385.5" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="404.8" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">S</text>
+<rect x="426.0" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="445.2" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">L</text>
+<rect x="466.5" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="485.8" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">Y</text>
+<rect x="507.0" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="526.2" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">D</text>
+<rect x="547.5" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="566.8" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">I</text>
+<rect x="588.0" y="29" width="38.5" height="17" rx="3" fill="#dc2626"/>
+<text x="607.2" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">A36→A</text>
+<rect x="628.5" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="647.8" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">H</text>
+<rect x="669.0" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="688.2" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<rect x="709.5" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="728.8" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">P</text>
+<rect x="750.0" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="769.2" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<rect x="790.5" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="809.8" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">V</text>
+<rect x="831.0" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="850.2" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="871.5" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="890.8" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="912.0" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="931.2" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">D</text>
+<rect x="952.5" y="29" width="38.5" height="17" rx="3" fill="#1e293b"/>
+<text x="971.8" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">L</text>
+<text x="134.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="134.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="134.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="148.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="148.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="148.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="161.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="161.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="161.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="175.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="175.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="175.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="188.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="188.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="188.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="202.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="202.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="202.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="215.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="215.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="215.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="229.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="229.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="229.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="242.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="242.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="242.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<rect x="236.8" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="242.8" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<circle cx="242.8" cy="149.5" r="7.5" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+<text x="256.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="256.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="256.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="250.3" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="256.2" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="256.2" y="194" text-anchor="middle" font-size="9" fill="#64748b" font-family="SF Mono, Menlo, Consolas, monospace">81</text>
+<text x="269.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="269.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="269.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="263.8" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="269.8" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="283.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="283.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="283.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<rect x="277.3" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="283.2" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="296.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="296.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="296.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="290.8" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="296.8" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="310.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="310.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="310.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<rect x="304.3" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="310.2" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="323.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="323.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="323.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<rect x="317.8" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="323.8" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="337.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="337.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="337.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<rect x="331.3" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="337.2" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="350.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="350.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="350.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<rect x="344.8" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="350.8" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="364.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="364.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="364.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="358.3" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="364.2" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="377.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="377.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="377.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<rect x="371.8" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="377.8" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="391.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="391.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="391.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="385.3" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="391.2" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="391.2" y="194" text-anchor="middle" font-size="9" fill="#64748b" font-family="SF Mono, Menlo, Consolas, monospace">91</text>
+<text x="404.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="404.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="404.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<rect x="398.8" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="404.8" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="418.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="418.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="418.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="412.3" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="418.2" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="431.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="431.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="431.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<rect x="425.8" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="431.8" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="445.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="445.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="445.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="439.3" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="445.2" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="458.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="458.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="458.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<rect x="452.8" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="458.8" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="472.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="472.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="472.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="466.3" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="472.2" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="485.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="485.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="485.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<rect x="479.8" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="485.8" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="499.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="499.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="499.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="493.3" y="141" width="11.9" height="17" rx="3" fill="#4338ca"/>
+<text x="499.2" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0e7ff" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="512.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="512.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="512.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<rect x="506.8" y="53" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="512.8" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<rect x="506.8" y="141" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="512.8" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="526.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="526.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="526.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<rect x="520.3" y="53" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="526.2" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="520.3" y="141" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="526.2" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="526.2" y="194" text-anchor="middle" font-size="9" fill="#64748b" font-family="SF Mono, Menlo, Consolas, monospace">101</text>
+<text x="539.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="539.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="539.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<rect x="533.8" y="53" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="539.8" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<rect x="533.8" y="141" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="539.8" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="553.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="553.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="553.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<rect x="547.3" y="53" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="553.2" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="547.3" y="141" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="553.2" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="566.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="566.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="566.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="560.8" y="53" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="566.8" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<rect x="560.8" y="141" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="566.8" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="580.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="580.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="580.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<rect x="574.3" y="53" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="580.2" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<rect x="574.3" y="141" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="580.2" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="593.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="593.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="593.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<rect x="587.8" y="53" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="593.8" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<rect x="587.8" y="141" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="593.8" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="607.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="607.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="607.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<rect x="601.3" y="53" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="607.2" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<rect x="601.3" y="141" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="607.2" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="620.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="620.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="620.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="614.8" y="53" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="620.8" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<rect x="614.8" y="141" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="620.8" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="634.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="634.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="634.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<rect x="628.3" y="53" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="634.2" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<rect x="628.3" y="141" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="634.2" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="647.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="647.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="647.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<rect x="641.8" y="53" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="647.8" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="641.8" y="141" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="647.8" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="661.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="661.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="661.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="655.3" y="53" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="661.2" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<rect x="655.3" y="141" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="661.2" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="661.2" y="194" text-anchor="middle" font-size="9" fill="#64748b" font-family="SF Mono, Menlo, Consolas, monospace">111</text>
+<text x="674.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="674.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="674.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<rect x="668.8" y="53" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="674.8" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="668.8" y="141" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="674.8" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="688.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="688.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="688.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<rect x="682.3" y="53" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="688.2" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<rect x="682.3" y="141" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="688.2" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="701.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="701.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="701.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="695.8" y="53" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="701.8" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<rect x="695.8" y="141" width="11.9" height="17" rx="3" fill="#d97706"/>
+<text x="701.8" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="715.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="715.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="715.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<rect x="709.3" y="53" width="11.9" height="17" rx="3" fill="#0f766e"/>
+<text x="715.2" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ccfbf1" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="728.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="728.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="728.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<rect x="722.8" y="53" width="11.9" height="17" rx="3" fill="#0f766e"/>
+<text x="728.8" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ccfbf1" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="742.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="742.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="742.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<rect x="736.3" y="53" width="11.9" height="17" rx="3" fill="#0f766e"/>
+<text x="742.2" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ccfbf1" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="755.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="755.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="755.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<rect x="749.8" y="53" width="11.9" height="17" rx="3" fill="#0f766e"/>
+<text x="755.8" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ccfbf1" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="769.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="769.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="769.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<rect x="763.3" y="53" width="11.9" height="17" rx="3" fill="#0f766e"/>
+<text x="769.2" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ccfbf1" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="782.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="782.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="782.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<rect x="776.8" y="53" width="11.9" height="17" rx="3" fill="#0f766e"/>
+<text x="782.8" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ccfbf1" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="796.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="796.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="796.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<rect x="790.3" y="53" width="11.9" height="17" rx="3" fill="#0f766e"/>
+<text x="796.2" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ccfbf1" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="796.2" y="194" text-anchor="middle" font-size="9" fill="#64748b" font-family="SF Mono, Menlo, Consolas, monospace">121</text>
+<text x="809.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="809.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="809.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="803.8" y="53" width="11.9" height="17" rx="3" fill="#0f766e"/>
+<text x="809.8" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ccfbf1" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="823.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="823.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="823.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<rect x="817.3" y="53" width="11.9" height="17" rx="3" fill="#0f766e"/>
+<text x="823.2" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ccfbf1" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="836.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="836.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="836.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<rect x="830.8" y="53" width="11.9" height="17" rx="3" fill="#0f766e"/>
+<text x="836.8" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ccfbf1" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="850.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="850.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="850.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<rect x="844.3" y="53" width="11.9" height="17" rx="3" fill="#0f766e"/>
+<text x="850.2" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ccfbf1" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="863.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="863.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="863.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<rect x="857.8" y="53" width="11.9" height="17" rx="3" fill="#0f766e"/>
+<text x="863.8" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ccfbf1" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="877.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="877.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="877.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<rect x="871.3" y="53" width="11.9" height="17" rx="3" fill="#0f766e"/>
+<text x="877.2" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ccfbf1" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<circle cx="877.2" cy="61.5" r="7.5" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+<text x="890.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="890.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="890.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="904.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="904.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="904.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="917.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="917.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="917.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="931.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="931.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="931.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="931.2" y="194" text-anchor="middle" font-size="9" fill="#64748b" font-family="SF Mono, Menlo, Consolas, monospace">131</text>
+<text x="944.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="944.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="944.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="958.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="958.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="958.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="971.8" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">T</text>
+<text x="971.8" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="971.8" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">A</text>
+<text x="985.2" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e2e8f0" font-family="SF Mono, Menlo, Consolas, monospace">G</text>
+<text x="985.2" y="110" text-anchor="middle" font-size="10" fill="#475569" font-family="SF Mono, Menlo, Consolas, monospace">|</text>
+<text x="985.2" y="126" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="SF Mono, Menlo, Consolas, monospace">C</text>
+<text x="128" y="213" font-size="9.5" fill="#94a3b8">Legend: Amber = Shared overlap · Red = Mutated codon · Teal/Indigo = Unique 3' arms · Green ring = 3' GC clamp</text>
+</svg></div>
+  </div>
   <div class="panel">
     <div style="font-weight:700;margin-bottom:8px" data-en="Orderable Oligonucleotides (5' → 3')" data-ja="発注用オリゴ配列 (5' → 3')">Orderable Oligonucleotides (5' → 3')</div>
-    <div style="font-size:12px;color:#64748b;margin-top:6px">Forward:</div><div class="seq"></div>
-    <div style="font-size:12px;color:#64748b;margin-top:10px">Reverse:</div><div class="seq"></div>
+    <div style="font-size:12px;color:#64748b;margin-top:6px">forward, partial overlap 15 bp (28 nt, Tm 68.9 °C):</div><div class="seq">GACATCGCTCATACTCCGGGCGTGGCTG</div>
+    <div style="font-size:12px;color:#64748b;margin-top:10px">reverse, partial overlap (35 nt, Tm 61.0 °C):</div><div class="seq">AGTATGAGCGATGTCATACAGAGACAGTTCAGAAC</div>
   </div>
   <div class="panel">
     <div style="font-weight:700;margin-bottom:8px" data-en="Detailed Design &amp; Gate Verification" data-ja="設計詳細およびゲート検証結果">Detailed Design &amp; Gate Verification</div>

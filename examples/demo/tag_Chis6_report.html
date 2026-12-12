@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>clonebench — Tag Primers (C-term his6)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f8fafc;color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;padding:24px}
+  .wrap{max-width:1020px;margin:0 auto}
+  .hdr{background:#0f172a;color:#f8fafc;padding:16px 22px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+  .hdr h1{font-size:17px;font-weight:700}
+  .btn{border:1px solid #475569;background:#1e293b;color:#e2e8f0;padding:6px 12px;border-radius:7px;font-size:12px;cursor:pointer;text-decoration:none;font-weight:600}
+  .btn.act{background:#2563eb;border-color:#3b82f6;color:#fff}
+  .panel{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px;margin-bottom:14px}
+  .ok{background:#dcfce7;color:#166534;border:1px solid #86efac;padding:10px 14px;border-radius:8px;font-weight:700;margin-bottom:14px}
+  .warn{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:10px 14px;border-radius:8px;font-weight:700;margin-bottom:14px}
+  pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;white-space:pre-wrap;word-break:break-word;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;margin-top:8px}
+  .seq{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:#f1f5f9;padding:8px 10px;border-radius:6px;word-break:break-all;margin-top:4px}
+  .seg{display:inline-block;padding:2px 5px;border-radius:4px;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;font-weight:600;margin:1px 2px 1px 0}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+  .card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  td,th{padding:6px 10px;border-bottom:1px solid #e2e8f0;text-align:left;font-family:"SF Mono",Menlo,Consolas,monospace}
+  th{background:#f8fafc;color:#334155;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 data-en="clonebench — Epitope / Affinity Tag Primer Report (C-term his6)" data-ja="clonebench — アフィニティタグ付加プライマー設計レポート (C末端 his6)">clonebench — Epitope / Affinity Tag Primer Report (C-term his6)</h1>
+      <div style="font-size:12px;color:#94a3b8;margin-top:3px" data-en="100% Standalone HTML (Zero Network · SantaLucia 1998 Nearest-Neighbour Tm)" data-ja="完全スタンドアロンHTML（通信ゼロ・SantaLucia最近接塩基対モデル）">100% Standalone HTML (Zero Network · SantaLucia 1998 Nearest-Neighbour Tm)</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <a class="btn" href="https://polyketide.github.io/clonebench/" target="_blank" rel="noopener" data-en="🌐 Open Live Web App" data-ja="🌐 ブラウザ版を開く">🌐 Open Live Web App</a>
+      <button class="btn act" id="b-en" onclick="setL('en')">EN</button>
+      <button class="btn" id="b-ja" onclick="setL('ja')">日本語</button>
+    </div>
+  </div>
+  <div class="warn" id="verdict" data-en="⚠ Review tag primer checks below" data-ja="⚠ タグ設計フラグあり — 下表を確認してください">⚠ Review tag primer checks below</div>
+  
+  <div class="panel">
+    <div style="font-weight:700;margin-bottom:8px" data-en="Fusion Architecture &amp; Primer Segment Map" data-ja="融合タンパク質構造・プライマー分節マップ">Fusion Architecture &amp; Primer Segment Map</div>
+    <svg viewBox="0 0 900 240" width="100%" style="max-width:900px;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+<rect width="900" height="240" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="48" y="46" font-size="11.5" font-weight="700" fill="#0f172a">Fusion Construct (C-term his6 · pcr_overhang) · 80 → 88 aa (8.99 kDa)</text>
+<rect x="48.0" y="74" width="694.0" height="34" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="395.0" y="95" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Target CDS (80 aa · 8.02 kDa)</text>
+<rect x="742.0" y="74" width="110.0" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="797.0" y="95" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">+his6 (8 aa)</text>
+<text x="48" y="147" font-size="10" font-weight="700" fill="#334155">Fwd 5'→3' (22 nt)</text>
+<rect x="163.0" y="134" width="687.0" height="18" rx="4" fill="#0d9488"/>
+<text x="506.5" y="146.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">annealing (22)</text>
+<text x="48" y="181" font-size="10" font-weight="700" fill="#334155">Rev 5'→3' (45 nt)</text>
+<rect x="163.0" y="168" width="411.4" height="18" rx="4" fill="#d97706"/>
+<text x="368.7" y="180.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">tag_dna_rc (27)</text>
+<rect x="576.4" y="168" width="273.6" height="18" rx="4" fill="#0d9488"/>
+<text x="713.2" y="180.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">annealing (18)</text>
+<rect x="48" y="196" width="10" height="10" rx="2" fill="#2563eb"/>
+<text x="62" y="204" font-size="9.5" fill="#334155">WT CDS</text>
+<rect x="114.0" y="196" width="10" height="10" rx="2" fill="#d97706"/>
+<text x="128.0" y="204" font-size="9.5" fill="#334155">Tag / split tail</text>
+<rect x="240.0" y="196" width="10" height="10" rx="2" fill="#0d9488"/>
+<text x="254.0" y="204" font-size="9.5" fill="#334155">3' annealing</text>
+<rect x="342.0" y="196" width="10" height="10" rx="2" fill="#7c3aed"/>
+<text x="356.0" y="204" font-size="9.5" fill="#334155">Homology arm</text>
+</svg>
+  </div>
+  <div class="panel">
+    <div style="font-weight:700;margin-bottom:8px" data-en="Segmented Primers (5' → 3')" data-ja="分節プライマー配列 (5' → 3')">Segmented Primers (5' → 3')</div>
+    <div style="font-size:12px;color:#475569;margin-top:4px">forward (C-term his6, pcr_overhang) (22 nt, anneal Tm 59.2 °C)</div>
+    <div style="margin-top:4px"><span class="seg" style="background:#ccfbf1;color:#115e59" title="annealing">ATGAAAGTCGCTGTACTCGGCG</span></div>
+    <div class="seq">ATGAAAGTCGCTGTACTCGGCG</div>
+    <div style="font-size:12px;color:#475569;margin-top:10px">reverse (C-term his6, pcr_overhang) (45 nt, anneal Tm 67.7 °C)</div>
+    <div style="margin-top:4px"><span class="seg" style="background:#fef3c7;color:#92400e" title="tag_dna_rc">TTAATGGTGATGGTGATGGTGGCTGCC</span><span class="seg" style="background:#ccfbf1;color:#115e59" title="annealing">CGGCACGCCAGCCGGGAT</span></div>
+    <div class="seq">TTAATGGTGATGGTGATGGTGGCTGCCCGGCACGCCAGCCGGGAT</div>
+    <div style="font-size:12px;color:#475569;margin-top:10px">Added peptide (8 aa): <code>GSHHHHHH</code> · Codon-alternated DNA (27 nt): <code>GGCAGCCACCATCACCATCACCATTAA</code></div>
+  </div>
+  <div class="panel">
+    <div style="font-weight:700;margin-bottom:8px" data-en="Molecular Weight &amp; Quality Gates" data-ja="分子量（kDa）および品質ゲート">Molecular Weight &amp; Quality Gates</div>
+    <table>
+      <thead><tr><th data-en="Construct State" data-ja="状態">Construct State</th><th data-en="Length (aa)" data-ja="残基数">Length (aa)</th><th data-en="MW (kDa)" data-ja="分子量 (kDa)">MW (kDa)</th></tr></thead>
+      <tbody>
+        <tr><td>Wild-type CDS</td><td>80 aa</td><td>8.02 kDa</td></tr>
+        <tr><td>Fusion (+his6)</td><td>88 aa</td><td>8.99 kDa (+0.97 kDa)</td></tr>
+        <tr><td>Post-cleavage</td><td>—</td><td>8.99 kDa</td></tr>
+      </tbody>
+    </table>
+    <table style="margin-top:12px"><thead><tr><th data-en="Gate" data-ja="ゲート">Gate</th><th data-en="Status" data-ja="判定">Status</th></tr></thead><tbody><tr><td>in_frame</td><td style='color:#166534;font-weight:700'>PASS</td></tr><tr><td>no_internal_stop</td><td style='color:#166534;font-weight:700'>PASS</td></tr><tr><td>length_ok_60nt</td><td style='color:#166534;font-weight:700'>PASS</td></tr><tr><td>both_end_gc</td><td style='color:#b45309;font-weight:700'>FLAG</td></tr><tr><td>no_self_dimer</td><td style='color:#166534;font-weight:700'>PASS</td></tr><tr><td>no_homopolymer_in_tag</td><td style='color:#166534;font-weight:700'>PASS</td></tr><tr><td>passed</td><td style='color:#b45309;font-weight:700'>FLAG</td></tr></tbody></table>
+  </div>
+</div>
+<script>
+function setL(l){
+  document.getElementById('b-en').classList.toggle('act', l==='en');
+  document.getElementById('b-ja').classList.toggle('act', l==='ja');
+  document.querySelectorAll('[data-en]').forEach(el=>{ el.textContent = el.getAttribute('data-'+l); });
+}
+</script>
+</body>
+</html>

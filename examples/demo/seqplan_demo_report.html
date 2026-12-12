@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>clonebench — Sequencing Plan</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f8fafc;color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;padding:24px}
+  .wrap{max-width:1020px;margin:0 auto}
+  .hdr{background:#0f172a;color:#f8fafc;padding:16px 22px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+  .hdr h1{font-size:17px;font-weight:700}
+  .btn{border:1px solid #475569;background:#1e293b;color:#e2e8f0;padding:6px 12px;border-radius:7px;font-size:12px;cursor:pointer;text-decoration:none;font-weight:600}
+  .btn.act{background:#2563eb;border-color:#3b82f6;color:#fff}
+  .panel{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px;margin-bottom:14px}
+  .ok{background:#dcfce7;color:#166534;border:1px solid #86efac;padding:10px 14px;border-radius:8px;font-weight:700;margin-bottom:14px}
+  .warn{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:10px 14px;border-radius:8px;font-weight:700;margin-bottom:14px}
+  pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;white-space:pre-wrap;word-break:break-word;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;margin-top:8px}
+  .seq{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:#f1f5f9;padding:8px 10px;border-radius:6px;word-break:break-all;margin-top:4px}
+  .seg{display:inline-block;padding:2px 5px;border-radius:4px;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;font-weight:600;margin:1px 2px 1px 0}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+  .card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  td,th{padding:6px 10px;border-bottom:1px solid #e2e8f0;text-align:left;font-family:"SF Mono",Menlo,Consolas,monospace}
+  th{background:#f8fafc;color:#334155;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 data-en="clonebench — Sanger Sequencing &amp; Eurofins JP 21 µL Plan" data-ja="clonebench — サンガーシークエンス計画 &amp; Eurofins JP 21 µL 調製レポート">clonebench — Sanger Sequencing &amp; Eurofins JP 21 µL Plan</h1>
+      <div style="font-size:12px;color:#94a3b8;margin-top:3px" data-en="100% Standalone HTML (Zero Network · SantaLucia 1998 Nearest-Neighbour Tm)" data-ja="完全スタンドアロンHTML（通信ゼロ・SantaLucia最近接塩基対モデル）">100% Standalone HTML (Zero Network · SantaLucia 1998 Nearest-Neighbour Tm)</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <a class="btn" href="https://polyketide.github.io/clonebench/" target="_blank" rel="noopener" data-en="🌐 Open Live Web App" data-ja="🌐 ブラウザ版を開く">🌐 Open Live Web App</a>
+      <button class="btn act" id="b-en" onclick="setL('en')">EN</button>
+      <button class="btn" id="b-ja" onclick="setL('ja')">日本語</button>
+    </div>
+  </div>
+  <div class="ok" id="verdict" data-en="✓ Coverage 100.0% (2 primer(s))" data-ja="✓ 網羅率 100.0%（プライマー 2 本）">✓ Coverage 100.0% (2 primer(s))</div>
+  
+  <div class="panel">
+    <div style="font-weight:700;margin-bottom:8px" data-en="Sanger Sequencing Coverage Map" data-ja="サンガーシークエンス網羅マップ">Sanger Sequencing Coverage Map</div>
+    <svg viewBox="0 0 900 264" width="100%" style="max-width:900px;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+<rect width="900" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="44" y="44" font-size="11.5" font-weight="700" fill="#0f172a">Sanger Coverage Map (240 bp Linear) · Target Region [1..240] · Any 100.0% / Both 32.1%</text>
+<rect x="136" y="76" width="720" height="14" rx="4" fill="#e2e8f0" stroke="#94a3b8"/>
+<rect x="136.0" y="74" width="720.0" height="18" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<line x1="136.0" y1="90" x2="136.0" y2="94" stroke="#64748b" stroke-width="1"/>
+<text x="136.0" y="104" text-anchor="middle" font-size="8" fill="#475569">1</text>
+<line x1="286.6" y1="90" x2="286.6" y2="94" stroke="#64748b" stroke-width="1"/>
+<text x="286.6" y="104" text-anchor="middle" font-size="8" fill="#475569">51</text>
+<line x1="437.3" y1="90" x2="437.3" y2="94" stroke="#64748b" stroke-width="1"/>
+<text x="437.3" y="104" text-anchor="middle" font-size="8" fill="#475569">101</text>
+<line x1="587.9" y1="90" x2="587.9" y2="94" stroke="#64748b" stroke-width="1"/>
+<text x="587.9" y="104" text-anchor="middle" font-size="8" fill="#475569">151</text>
+<line x1="738.5" y1="90" x2="738.5" y2="94" stroke="#64748b" stroke-width="1"/>
+<text x="738.5" y="104" text-anchor="middle" font-size="8" fill="#475569">201</text>
+<rect x="412.3" y="52" width="56" height="14" rx="3" fill="#dc2626"/>
+<text x="440.3" y="62" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">pos 102</text>
+<line x1="440.3" y1="66" x2="440.3" y2="76" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="440.3" y1="110" x2="440.3" y2="216" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="128" y="126" text-anchor="end" font-size="9.5" font-weight="700" fill="#0d9488" font-family="SF Mono, Menlo, Consolas, monospace">Walk-F1</text>
+<rect x="199.3" y="119.0" width="147.6" height="6" rx="2.5" fill="#cbd5e1" opacity="0.9"/>
+<rect x="349.9" y="117.5" width="506.1" height="9" rx="2.5" fill="#0d9488" opacity="0.88"/>
+<circle cx="136.0" cy="122" r="3.5" fill="#0f172a"/>
+<text x="128" y="148" text-anchor="end" font-size="9.5" font-weight="700" fill="#4f46e5" font-family="SF Mono, Menlo, Consolas, monospace">Walk-R2</text>
+<rect x="581.9" y="141.0" width="147.6" height="6" rx="2.5" fill="#cbd5e1" opacity="0.9"/>
+<rect x="136.0" y="139.5" width="442.8" height="9" rx="2.5" fill="#4f46e5" opacity="0.88"/>
+<circle cx="732.5" cy="144" r="3.5" fill="#0f172a"/>
+<rect x="44" y="220" width="10" height="10" rx="2" fill="#0d9488"/>
+<text x="58" y="228" font-size="9.5" fill="#334155">Q40 Fwd (+)</text>
+<rect x="140.0" y="220" width="10" height="10" rx="2" fill="#4f46e5"/>
+<text x="154.0" y="228" font-size="9.5" fill="#334155">Q40 Rev (-)</text>
+<rect x="236.0" y="220" width="10" height="10" rx="2" fill="#cbd5e1"/>
+<text x="250.0" y="228" font-size="9.5" fill="#334155">Blind zone (50 bp)</text>
+<rect x="374.0" y="220" width="10" height="10" rx="2" fill="#dc2626"/>
+<text x="388.0" y="228" font-size="9.5" fill="#334155">Target pos</text>
+</svg>
+    <div style="font-size:12.5px;color:#334155;margin-top:10px">Any strand: <b>100.0%</b> · Double-stranded: <b>32.1%</b> · Fwd: 70.4% · Rev: 61.7% · Uncovered gaps: None</div>
+  </div>
+  <div class="panel">
+    <div style="font-weight:700;margin-bottom:8px" data-en="Eurofins Japan 21 µL Value Read Premix Recipe" data-ja="Eurofins Japan 21 µL Value Read プレミックス調製表">Eurofins Japan 21 µL Value Read Premix Recipe</div>
+    <table>
+      <thead><tr><th>Component</th><th>Volume / Value</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Plasmid Stock</td><td>100.0 ng/µL</td><td>Direct pipetting</td></tr>
+        <tr><td>Template DNA</td><td>6.5 µL</td><td>650.0 ng total (target 450–900 ng)</td></tr>
+        <tr><td>Primer (10 µM)</td><td>1.0 µL</td><td>10 pmol</td></tr>
+        <tr><td>Milli-Q Water</td><td>13.5 µL</td><td>Top up to 21.0 µL total</td></tr>
+      </tbody>
+    </table>
+    
+  </div>
+  <div class="panel">
+    <div style="font-weight:700;margin-bottom:8px" data-en="Selected Sequencing Primers (2)" data-ja="選定シークエンスプライマー一覧 (2)">Selected Sequencing Primers (2)</div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Name</th><th>Source</th><th>Strand</th><th>Bind</th><th>Q40 Span</th><th>Tm</th><th>GC</th><th>Traps</th><th>Sequence (5'→3')</th></tr></thead>
+        <tbody><tr><td>Walk-F1</td><td>designed</td><td>+</td><td>1..21</td><td>72..240</td><td>56.7 °C</td><td>52.4%</td><td>Clean</td><td style='word-break:break-all'>ATGAAAGTCGCTGTACTCGGC</td></tr><tr><td>Walk-R2</td><td>designed</td><td>-</td><td>199..218</td><td>1..148</td><td>57.6 °C</td><td>55.0%</td><td>Clean</td><td style='word-break:break-all'>ACCACGTCGCAACCTTTCAG</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+function setL(l){
+  document.getElementById('b-en').classList.toggle('act', l==='en');
+  document.getElementById('b-ja').classList.toggle('act', l==='ja');
+  document.querySelectorAll('[data-en]').forEach(el=>{ el.textContent = el.getAttribute('data-'+l); });
+}
+</script>
+</body>
+</html>
